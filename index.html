@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete English Typing Practice (Offline) — Huda Computer &amp; Technical Training Center</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-muted: #eef2f7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --key-bg: #f8fafc;
+      --key-border: #cbd5e1;
+      --key-text: #1e293b;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.16), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+    }
+
+    body.dark {
+      --bg-page: #0b1220;
+      --bg-card: #111b2e;
+      --bg-muted: #19253d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: #263552;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --key-bg: #1e293b;
+      --key-border: #334155;
+      --key-text: #e2e8f0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Core Layout & Surfaces */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .muted-surface {
+      background-color: var(--bg-muted);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #0f4c81, #059669);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.125rem 0.5rem;
+      margin-top: 0.125rem;
+    }
+
+    .ig-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ec4899, #f59e0b);
+      color: #ffffff;
+      transition: opacity 0.15s ease;
+    }
+
+    .ig-badge:hover {
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-ctrl {
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-ctrl:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary {
+      padding: 0.375rem 0.875rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #0f4c81;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0a365c;
+    }
+
+    .btn-danger-outline {
+      padding: 0.375rem 0.625rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e11d48;
+      border: 1px solid #fecdd3;
+      background-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: rgba(225, 29, 72, 0.08);
+    }
+
+    .btn-restart {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #d97706;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-restart:hover {
+      background-color: #b45309;
+    }
+
+    .btn-emerald {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #059669;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-emerald:hover {
+      background-color: #047857;
+    }
+
+    .btn-emerald-outline {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #065f46;
+      border: 1px solid #059669;
+      background-color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-emerald-outline:hover {
+      background-color: #d1fae5;
+    }
+
+    .btn-custom-start {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #0f4c81;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-custom-start:hover {
+      background-color: #0a365c;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .section-card {
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .progress-card {
+      border-left: 4px solid #0f4c81;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-heading {
+      font-size: 0.9375rem;
+      font-weight: 800;
+    }
+
+    .section-title-sm {
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge-rank {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      background-color: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge-meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-tip {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-line {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      color: var(--text-muted);
+    }
+
+    .badge-skill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-track-lg {
+      height: 0.625rem;
+      margin-top: 0.75rem;
+    }
+
+    .progress-track-md {
+      height: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill-course {
+      height: 100%;
+      background: linear-gradient(to right, #0f4c81, #0ea5e9, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-line {
+      height: 100%;
+      background: linear-gradient(to right, #0f4c81, #10b981, #f59e0b);
+      transition: width 0.15s ease;
+    }
+
+    /* Roadmap */
+    .roadmap-panel {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
+      font-size: 0.75rem;
+    }
+
+    .roadmap-item {
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+    }
+
+    .roadmap-item-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Selector Section */
+    .selector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .divider-top {
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .custom-panel {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .custom-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.375rem;
+    }
+
+    .custom-input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 0.875rem;
+      outline: none;
+    }
+
+    .custom-input:focus {
+      box-shadow: 0 0 0 2px #0ea5e9;
+      border-color: #0ea5e9;
+    }
+
+    /* Level & Lesson Buttons */
+    .level-btn {
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .level-btn.active {
+      background-color: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+    }
+
+    body.dark .level-btn.active {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    .tab-btn {
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    body.dark .tab-btn.active {
+      background-color: #34d399;
+      color: #0f172a;
+      border-color: #34d399;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat-card {
+      border-radius: 1rem;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .stat-card-wide {
+      grid-column: span 2 / span 2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .text-accent { color: var(--accent); }
+    .text-emerald { color: #059669; }
+    .text-rose { color: #e11d48; }
+    .text-amber { color: #d97706; }
+    .text-violet { color: #7c3aed; }
+    .text-sky { color: #0369a1; }
+    .text-pink { color: #db2777; }
+
+    body.dark .text-emerald { color: #34d399; }
+    body.dark .text-sky { color: #38bdf8; }
+    body.dark .text-violet { color: #a78bfa; }
+
+    /* Typing Box */
+    .typing-card {
+      cursor: text;
+      position: relative;
+      outline: none;
+    }
+
+    .mono-typing {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.03em;
+    }
+
+    .prompt-box {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      font-weight: 600;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-soft);
+      min-height: 130px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      row-gap: 0.5rem;
+      user-select: none;
+      word-break: break-word;
+    }
+
+    .space-glyph {
+      display: inline-block;
+      padding: 0 2px;
+      opacity: 0.55;
+    }
+
+    .char-correct {
+      color: #059669;
+    }
+
+    body.dark .char-correct {
+      color: #34d399;
+    }
+
+    .char-wrong {
+      color: #ffffff;
+      background-color: #e11d48;
+      border-radius: 4px;
+    }
+
+    .char-current {
+      background-color: #f59e0b;
+      color: #0f172a;
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+      animation: caretPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes caretPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .hint-bar {
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+    }
+
+    .finger-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      background-color: #fef3c7;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1rem;
+      border: 2px solid #10b981;
+      background-color: #ecfdf5;
+      color: #0f172a;
+    }
+
+    .result-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .result-summary {
+      font-size: 0.8125rem;
+      color: #064e3b;
+      margin-top: 0.25rem;
+    }
+
+    /* Virtual Keyboard */
+    .kbd-section {
+      overflow-x: auto;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .legend-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .bg-pink { background-color: #ec4899; }
+    .bg-violet { background-color: #8b5cf6; }
+    .bg-blue { background-color: #3b82f6; }
+    .bg-emerald { background-color: #10b981; }
+    .bg-teal { background-color: #14b8a6; }
+    .bg-sky { background-color: #0ea5e9; }
+    .bg-amber { background-color: #f59e0b; }
+
+    .kbd-board {
+      min-width: 600px;
+      max-width: 56rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .kbd-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    .kbd-key {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--key-bg);
+      border: 1px solid var(--key-border);
+      border-bottom-width: 3px;
+      border-radius: 0.5rem;
+      color: var(--key-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+
+    .kbd-key-shift {
+      width: 4rem;
+      font-size: 0.6875rem;
+    }
+
+    .kbd-key-space {
+      width: 16rem;
+    }
+
+    .kbd-shift-label {
+      font-size: 9px;
+      opacity: 0.6;
+      margin-bottom: 2px;
+    }
+
+    .kbd-key.home-row-marker {
+      position: relative;
+    }
+
+    .kbd-key.home-row-marker::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 2px;
+      border-radius: 99px;
+      background-color: #f59e0b;
+    }
+
+    .kbd-key.finger-l-pinky { border-top: 3px solid #ec4899; }
+    .kbd-key.finger-l-ring { border-top: 3px solid #8b5cf6; }
+    .kbd-key.finger-l-middle { border-top: 3px solid #3b82f6; }
+    .kbd-key.finger-l-index { border-top: 3px solid #10b981; }
+    .kbd-key.finger-r-index { border-top: 3px solid #14b8a6; }
+    .kbd-key.finger-r-middle { border-top: 3px solid #3b82f6; }
+    .kbd-key.finger-r-ring { border-top: 3px solid #8b5cf6; }
+    .kbd-key.finger-r-pinky { border-top: 3px solid #ec4899; }
+    .kbd-key.finger-thumb { border-top: 3px solid #f59e0b; }
+
+    .kbd-key.key-target {
+      background-color: #f59e0b !important;
+      border-color: #b45309 !important;
+      color: #0f172a !important;
+      transform: translateY(1px);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+      opacity: 1 !important;
+    }
+
+    .kbd-key.key-shift-target {
+      background-color: #0ea5e9 !important;
+      border-color: #0369a1 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.32);
+      opacity: 1 !important;
+    }
+
+    .kbd-key.key-hit-ok {
+      background-color: #10b981 !important;
+      border-color: #047857 !important;
+      color: #ffffff !important;
+      transform: translateY(2px);
+      opacity: 1 !important;
+    }
+
+    .kbd-key.key-hit-bad {
+      background-color: #e11d48 !important;
+      border-color: #9f1239 !important;
+      color: #ffffff !important;
+      transform: translateY(2px);
+      opacity: 1 !important;
+    }
+
+    .kbd-key.key-dim {
+      opacity: 0.34;
+    }
+
+    /* Benchmarks & History Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .benchmark-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      margin-top: 0.75rem;
+    }
+
+    .benchmark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+    }
+
+    .history-wrap {
+      overflow-x: auto;
+      margin-top: 0.5rem;
+    }
+
+    .history-empty {
+      font-size: 0.75rem;
+      padding: 1.5rem 0;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .history-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+    }
+
+    .history-table td {
+      padding: 0.5rem 0.375rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .history-table td:first-child,
+    .history-table th:first-child {
+      text-align: left;
+      padding-left: 0;
+    }
+
+    .history-table td:last-child,
+    .history-table th:last-child {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-normal { font-weight: 400; }
+    .text-xs { font-size: 0.75rem; }
+    .text-11 { font-size: 0.6875rem; }
+    .text-muted { color: var(--text-muted); }
+
+    .btn-link-danger {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e11d48;
+    }
+
+    .btn-link-danger:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      margin-top: 1.5rem;
+    }
+
+    .footer-inner {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .footer-inner strong {
+      color: var(--text-main);
+    }
+
+    .footer-link {
+      font-weight: 700;
+      color: #db2777;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 50;
+      padding: 0.625rem 1rem;
+      border-radius: 0.75rem;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.toast-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(0.5rem);
+    }
+
+    .hidden-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .brand-title { font-size: 1.125rem; }
+      .section-card { padding: 1.25rem; }
+      .section-heading { font-size: 1rem; }
+      .typing-card { padding: 1.5rem; }
+      .prompt-box { font-size: 1.5rem; padding: 1.5rem; }
+      .stats-grid { grid-template-columns: repeat(5, 1fr); }
+      .stat-card-wide { grid-column: span 1 / span 1; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .custom-row { flex-direction: row; }
+      .kbd-key { width: 2.75rem; height: 2.75rem; font-size: 0.875rem; }
+      .kbd-key-shift { width: 5rem; font-size: 0.6875rem; }
+      .kbd-key-space { width: 24rem; }
+      .benchmark-list { font-size: 0.875rem; }
+    }
+
+    @media (min-width: 768px) {
+      .prompt-box { font-size: 1.625rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .roadmap-grid { grid-template-columns: repeat(3, 1fr); }
+      .bottom-grid { grid-template-columns: 2fr 3fr; }
+    }
+
+    .print-only-card {
+      display: none;
+    }
+
+    .student-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .student-meta-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid #a7f3d0;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.8125rem;
+      outline: none;
+    }
+
+    .student-meta-input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+    }
+
+    .btn-print {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #0f4c81;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background-color: #0a365c;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printableResultCard, #printableResultCard * {
+        visibility: visible !important;
+      }
+      #printableResultCard {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 2rem;
+        border: 6px double #0f4c81;
+        margin: 1rem;
+      }
+      .p-header {
+        text-align: center;
+        border-bottom: 2px solid #0f4c81;
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .p-header h1 {
+        font-size: 1.55rem;
+        color: #0f4c81;
+        margin-bottom: 0.25rem;
+      }
+      .p-header p {
+        font-size: 0.9rem;
+        color: #334155;
+      }
+      .p-badge {
+        display: inline-block;
+        margin-top: 0.75rem;
+        padding: 0.35rem 1rem;
+        border-radius: 9999px;
+        background: #059669;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+      .p-badge.fail {
+        background: #e11d48;
+      }
+      .p-meta-table, .p-score-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .p-meta-table td, .p-score-table th, .p-score-table td {
+        border: 1px solid #cbd5e1;
+        padding: 0.65rem 0.85rem;
+      }
+      .p-score-table th {
+        background: #f1f5f9;
+        text-align: center;
+      }
+      .p-score-table td {
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.15rem;
+      }
+      .p-sign {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4rem;
+        font-size: 0.9rem;
+      }
+      .p-sign div {
+        border-top: 1px solid #334155;
+        padding-top: 0.35rem;
+        min-width: 180px;
+        text-align: center;
+      }
+    }
+
+    .roster-bar {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px dashed var(--border-soft);
+      background-color: var(--bg-page);
+    }
+
+    .roster-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .student-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .student-chip.active {
+      background-color: #0f4c81;
+      border-color: #0f4c81;
+      color: #ffffff;
+    }
+
+    body.dark .student-chip.active {
+      background-color: #38bdf8;
+      border-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .student-chip-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      line-height: 1;
+      opacity: 0.75;
+    }
+
+    .student-chip-del:hover {
+      background-color: rgba(225, 29, 72, 0.2);
+      color: #e11d48;
+      opacity: 1;
+    }
+
+    .student-chip.active .student-chip-del:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-save-student {
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #059669;
+      white-space: nowrap;
+    }
+
+    .btn-save-student:hover {
+      background-color: #047857;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="card site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-logo">HC</div>
+        <div>
+          <h1 class="brand-title">
+            Complete English Typing Practice — Basic to Advanced
+          </h1>
+          <p class="brand-sub">
+            <span>Huda Computer &amp; Technical Training Center • Adiba Edutech &amp; Learning Home</span>
+            <a href="https://www.instagram.com/nrnishat07/" target="_blank" rel="noopener noreferrer" class="ig-badge">
+              IG: @nrnishat07
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="toggleSoundBtn" type="button" class="btn-ctrl">🔊 Sound: On</button>
+        <button id="toggleKbdBtn" type="button" class="btn-ctrl">⌨️ Keyboard: On</button>
+        <button id="copyHtmlBtn" type="button" class="btn-ctrl" title="Copy full HTML source code">📋 Copy HTML</button>
+        <button id="toggleThemeBtn" type="button" class="btn-ctrl">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- A-to-Z Progress Tracker -->
+    <section class="card section-card progress-card">
+      <div class="row-between">
+        <div>
+          <div class="row-wrap">
+            <h2 class="section-heading">A–Z Step-by-Step Training Progress</h2>
+            <span id="studentRankBadge" class="badge-rank">Beginner</span>
+          </div>
+          <p id="courseProgressText" class="subtext" style="margin-top: 0.2rem;">0/21 lessons completed (0%) — Finish every step from basic patterns to pro speed.</p>
+        </div>
+        <div class="row-wrap">
+          <button id="continueCourseBtn" type="button" class="btn-primary">▶ Start Next Lesson</button>
+          <button id="toggleRoadmapBtn" type="button" class="btn-ctrl">🗺️ Roadmap</button>
+          <button id="resetProgressBtn" type="button" class="btn-danger-outline">Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-track progress-track-lg muted-surface">
+        <div id="courseProgressBar" class="progress-fill-course" style="width: 0%;"></div>
+      </div>
+
+      <div class="student-meta-row" style="margin-top: 0.75rem;">
+        <input id="topStudentNameInput" type="text" class="student-meta-input" style="border-color: var(--border-soft); background-color: var(--bg-muted); color: var(--text-main);" placeholder="Student Name (e.g., Md. Rahim)">
+        <input id="topStudentBatchInput" type="text" class="student-meta-input" style="border-color: var(--border-soft); background-color: var(--bg-muted); color: var(--text-main);" placeholder="Roll / Batch (e.g., Batch-15, Roll-04)">
+        <button id="saveStudentBtn" type="button" class="btn-save-student">+ Save Student (Max 10)</button>
+      </div>
+      <div class="roster-bar">
+        <div class="roster-header">
+          <span><strong>Saved Students:</strong> <span id="rosterCountText">0/10</span> — Click a name to select</span>
+        </div>
+        <div id="studentRosterChips" class="roster-chips"><span class="text-11 text-muted">No students saved yet. Type a name &amp; batch and click '+ Save Student'.</span></div>
+      </div>
+
+      <!-- Collapsible A-to-Z Roadmap -->
+      <div id="roadmapPanel" class="roadmap-panel hidden">
+        <div class="roadmap-grid">
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 1 • Home Row (Days 1–3)</div>
+            <p class="text-muted">Build 10-finger placement and steady rhythm with <span class="mono-typing">asdfg ;lkjh</span>.</p>
+          </div>
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 2 • Top Row (Days 4–6)</div>
+            <p class="text-muted">Reach up to <span class="mono-typing">qwert poiuy</span> and practice real English words.</p>
+          </div>
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 3 • Bottom Row (Days 7–9)</div>
+            <p class="text-muted">Drop down to <span class="mono-typing">zxcvb /.,mn</span> to gain full-keyboard confidence.</p>
+          </div>
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 4 • Full A–Z (Days 10–14)</div>
+            <p class="text-muted">Type A–Z, reverse Z–A, and pangrams without looking at 95%+ accuracy.</p>
+          </div>
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 5 • Shift, Numbers &amp; Symbols (Days 15–18)</div>
+            <p class="text-muted">Master capital letters, phone numbers, emails, and office punctuation.</p>
+          </div>
+          <div class="roadmap-item muted-surface">
+            <div class="roadmap-item-title">Step 6 • Speed Tests &amp; Pro (Days 19+)</div>
+            <p class="text-muted">Practice 30 minutes daily to reach 40–60+ WPM with 98% accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level & Lesson Selector -->
+    <section class="card section-card selector-stack">
+      <div class="row-between">
+        <h2 class="section-title-sm">1. Select Level</h2>
+        <span id="lessonMetaBadge" class="badge-meta">asdfg ;lkjh • 4 lines</span>
+      </div>
+      <div id="levelTabs" class="row-wrap"><button type="button" class="level-btn active">Level 1: Home Row</button><button type="button" class="level-btn">Level 2: Top Row</button><button type="button" class="level-btn">Level 3: Bottom Row</button><button type="button" class="level-btn">Level 4: Full A–Z</button><button type="button" class="level-btn">Level 5: Shift, Numbers &amp; Symbols</button><button type="button" class="level-btn">Level 6: Speed Test</button><button type="button" class="level-btn">Custom Drill</button></div>
+
+      <div class="divider-top">
+        <div class="row-between" style="margin-bottom: 0.5rem;">
+          <div class="subtext font-semibold">2. Select Lesson (completed lessons show a ✓):</div>
+          <div id="levelTipText" class="badge-tip">Tip: Rest your index fingers on F and J, and return after every keystroke.</div>
+        </div>
+        <div id="lessonTabs" class="row-wrap"><button type="button" class="tab-btn active">Lesson 1: Core Pattern</button><button type="button" class="tab-btn">Lesson 2: Weak Fingers</button><button type="button" class="tab-btn">Lesson 3: Center Keys</button><button type="button" class="tab-btn">Lesson 4: Word Practice</button><button type="button" class="tab-btn">Lesson 5: Sentences</button></div>
+      </div>
+
+      <!-- Custom Drill Input -->
+      <div id="customPanel" class="custom-panel hidden">
+        <label for="customTextInput" class="subtext font-semibold" style="display: block;">
+          Type or paste your own English practice text:
+        </label>
+        <div class="custom-row">
+          <input id="customTextInput" type="text" placeholder="e.g., The quick brown fox jumps over the lazy dog." class="custom-input mono-typing">
+          <button id="applyCustomBtn" type="button" class="btn-custom-start">Start Drill</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Bar -->
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-label">Speed (WPM)</div>
+        <div id="statWpm" class="stat-value text-accent">0</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Accuracy</div>
+        <div id="statAcc" class="stat-value text-emerald">100%</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Errors</div>
+        <div id="statErr" class="stat-value text-rose">0</div>
+      </div>
+      <div class="card stat-card">
+        <div id="statTimerLabel" class="stat-label">Time</div>
+        <div id="statTime" class="stat-value text-amber">00:00</div>
+      </div>
+      <div class="card stat-card stat-card-wide">
+        <div class="stat-label">Best WPM</div>
+        <div id="statBestWpm" class="stat-value text-violet">0</div>
+      </div>
+    </section>
+
+    <!-- Typing Box Card -->
+    <section id="typingCard" class="card section-card typing-card" tabindex="0">
+      <input id="hiddenTypingInput" class="hidden-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input">
+
+      <div class="row-between" style="margin-bottom: 0.75rem;">
+        <div class="row-wrap">
+          <span id="currentLessonTitle" class="section-title-sm">Level 1: Home Row — Lesson 1: Core Pattern</span>
+          <span id="subLineCounter" class="badge-line muted-surface">Line 1/4</span>
+        </div>
+        <div class="row-wrap">
+          <button id="prevLineBtn" type="button" class="btn-ctrl" disabled="" style="opacity: 0.4;">← Prev</button>
+          <button id="nextLineBtn" type="button" class="btn-ctrl" style="opacity: 1;">Next →</button>
+          <button id="restartBtn" type="button" class="btn-restart">↻ Restart (Esc)</button>
+        </div>
+      </div>
+
+      <!-- Line Progress Bar -->
+      <div class="progress-track progress-track-md muted-surface">
+        <div id="progressBar" class="progress-fill-line" style="width: 0%;"></div>
+      </div>
+
+      <!-- Typing Display Area -->
+      <div id="promptDisplay" class="mono-typing prompt-box muted-surface"><span class="char-current">a</span><span>s</span><span>d</span><span>f</span><span>g</span><span class="space-glyph">␣</span><span>;</span><span>l</span><span>k</span><span>j</span><span>h</span><span class="space-glyph">␣</span><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span class="space-glyph">␣</span><span>;</span><span>l</span><span>k</span><span>j</span><span>h</span></div>
+
+      <!-- Focus / Finger Hint Bar -->
+      <div class="row-between hint-bar">
+        <div id="fingerHint" class="finger-hint-pill">🎯 Next key: Left Pinky → A</div>
+        <div id="focusStatus" class="subtext">
+          Click the box and start typing • Space symbol = ␣
+        </div>
+      </div>
+
+      <!-- Completion Banner -->
+      <div id="resultBanner" class="result-banner hidden">
+        <div class="row-between">
+          <div>
+            <div class="row-wrap">
+              <h3 class="result-title">🎉 Great job! Lesson complete</h3>
+              <span id="skillBadge" class="badge-skill">Basic</span>
+            </div>
+            <p id="resultSummaryText" class="result-summary"></p>
+          </div>
+          <div class="row-wrap">
+            <button id="printResultBtn" type="button" class="btn-print">🖨️ Print Result</button>
+            <button id="retryLessonBtn" type="button" class="btn-emerald-outline">Practice Again</button>
+            <button id="nextLessonBtn" type="button" class="btn-emerald">Next Lesson →</button>
+          </div>
+        </div>
+        <div class="student-meta-row">
+          <input id="studentNameInput" type="text" class="student-meta-input" placeholder="Student Name (e.g., Md. Rahim)">
+          <input id="studentBatchInput" type="text" class="student-meta-input" placeholder="Roll / Batch (e.g., Batch-15, Roll-04)">
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Interactive Keyboard -->
+    <section id="keyboardSection" class="card section-card kbd-section">
+      <div class="row-between" style="margin-bottom: 0.75rem;">
+        <h2 class="section-title-sm">Virtual Keyboard Guide (Numbers, A–Z, Symbols &amp; Shift)</h2>
+        <div class="legend-list">
+          <span class="legend-item"><i class="legend-dot bg-pink"></i>Pinky</span>
+          <span class="legend-item"><i class="legend-dot bg-violet"></i>Ring</span>
+          <span class="legend-item"><i class="legend-dot bg-blue"></i>Middle</span>
+          <span class="legend-item"><i class="legend-dot bg-emerald"></i>Left Index</span>
+          <span class="legend-item"><i class="legend-dot bg-teal"></i>Right Index</span>
+          <span class="legend-item"><i class="legend-dot bg-sky"></i>Shift</span>
+          <span class="legend-item"><i class="legend-dot bg-amber"></i>Space</span>
+        </div>
+      </div>
+      <div id="virtualKeyboard" class="kbd-board"><div class="kbd-row"><div data-key="1" class="kbd-key finger-l-pinky key-dim"><span class="kbd-shift-label">!</span><span>1</span></div><div data-key="2" class="kbd-key finger-l-ring key-dim"><span class="kbd-shift-label">@</span><span>2</span></div><div data-key="3" class="kbd-key finger-l-middle key-dim"><span class="kbd-shift-label">#</span><span>3</span></div><div data-key="4" class="kbd-key finger-l-index key-dim"><span class="kbd-shift-label">$</span><span>4</span></div><div data-key="5" class="kbd-key finger-l-index key-dim"><span class="kbd-shift-label">%</span><span>5</span></div><div data-key="6" class="kbd-key finger-r-index key-dim"><span class="kbd-shift-label">^</span><span>6</span></div><div data-key="7" class="kbd-key finger-r-index key-dim"><span class="kbd-shift-label">&amp;</span><span>7</span></div><div data-key="8" class="kbd-key finger-r-middle key-dim"><span class="kbd-shift-label">*</span><span>8</span></div><div data-key="9" class="kbd-key finger-r-ring key-dim"><span class="kbd-shift-label">(</span><span>9</span></div><div data-key="0" class="kbd-key finger-r-pinky key-dim"><span class="kbd-shift-label">)</span><span>0</span></div><div data-key="-" class="kbd-key finger-r-pinky key-dim"><span class="kbd-shift-label">_</span><span>-</span></div></div><div class="kbd-row"><div data-key="q" class="kbd-key finger-l-pinky key-dim">Q</div><div data-key="w" class="kbd-key finger-l-ring key-dim">W</div><div data-key="e" class="kbd-key finger-l-middle key-dim">E</div><div data-key="r" class="kbd-key finger-l-index key-dim">R</div><div data-key="t" class="kbd-key finger-l-index key-dim">T</div><div data-key="y" class="kbd-key finger-r-index key-dim">Y</div><div data-key="u" class="kbd-key finger-r-index key-dim">U</div><div data-key="i" class="kbd-key finger-r-middle key-dim">I</div><div data-key="o" class="kbd-key finger-r-ring key-dim">O</div><div data-key="p" class="kbd-key finger-r-pinky key-dim">P</div><div data-key="\" class="kbd-key finger-r-pinky key-dim"><span class="kbd-shift-label">|</span><span>\</span></div></div><div class="kbd-row"><div data-key="a" class="kbd-key finger-l-pinky key-target">A</div><div data-key="s" class="kbd-key finger-l-ring">S</div><div data-key="d" class="kbd-key finger-l-middle">D</div><div data-key="f" class="kbd-key finger-l-index home-row-marker">F</div><div data-key="g" class="kbd-key finger-l-index">G</div><div data-key="h" class="kbd-key finger-r-index">H</div><div data-key="j" class="kbd-key finger-r-index home-row-marker">J</div><div data-key="k" class="kbd-key finger-r-middle">K</div><div data-key="l" class="kbd-key finger-r-ring">L</div><div data-key=";" class="kbd-key finger-r-pinky"><span class="kbd-shift-label">:</span><span>;</span></div></div><div class="kbd-row"><div data-key="shift_l" class="kbd-key finger-l-pinky kbd-key-shift key-dim">Shift</div><div data-key="z" class="kbd-key finger-l-pinky key-dim">Z</div><div data-key="x" class="kbd-key finger-l-ring key-dim">X</div><div data-key="c" class="kbd-key finger-l-middle key-dim">C</div><div data-key="v" class="kbd-key finger-l-index key-dim">V</div><div data-key="b" class="kbd-key finger-l-index key-dim">B</div><div data-key="n" class="kbd-key finger-r-index key-dim">N</div><div data-key="m" class="kbd-key finger-r-index key-dim">M</div><div data-key="," class="kbd-key finger-r-middle key-dim"><span class="kbd-shift-label">&lt;</span><span>,</span></div><div data-key="." class="kbd-key finger-r-ring key-dim"><span class="kbd-shift-label">&gt;</span><span>.</span></div><div data-key="/" class="kbd-key finger-r-pinky key-dim"><span class="kbd-shift-label">?</span><span>/</span></div><div data-key="shift_r" class="kbd-key finger-r-pinky kbd-key-shift key-dim">Shift</div></div><div class="kbd-row"><div data-key=" " class="kbd-key finger-thumb kbd-key-space">Spacebar</div></div></div>
+    </section>
+
+    <!-- Benchmarks & History Grid -->
+    <section class="bottom-grid">
+      <!-- WPM Benchmarks -->
+      <div class="card section-card">
+        <h3 class="section-title-sm">Speed Benchmarks (WPM Targets)</h3>
+        <div class="benchmark-list">
+          <div class="benchmark-row muted-surface">
+            <span class="font-semibold">Basic</span>
+            <span class="text-muted">10–20 WPM • 85%+</span>
+          </div>
+          <div class="benchmark-row muted-surface">
+            <span class="font-semibold text-sky">Intermediate (Office Ready)</span>
+            <span class="text-muted">25–35 WPM • 92%+</span>
+          </div>
+          <div class="benchmark-row muted-surface">
+            <span class="font-semibold text-emerald">Advanced (Job Prep)</span>
+            <span class="text-muted">40–55 WPM • 95%+</span>
+          </div>
+          <div class="benchmark-row muted-surface">
+            <span class="font-semibold text-violet">Pro Typist</span>
+            <span class="text-muted">60+ WPM • 98%+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice History -->
+      <div class="card section-card">
+        <div class="row-between">
+          <h3 class="section-title-sm">Recent Results (History)</h3>
+          <div class="row-wrap">
+            <button id="printHistoryBtn" type="button" class="btn-print" style="padding: 0.3rem 0.7rem; font-size: 0.72rem;">🖨️ Print All Results</button>
+            <button id="clearHistoryBtn" type="button" class="btn-link-danger">Clear History</button>
+          </div>
+        </div>
+        <div id="historyContainer" class="history-wrap"><p class="history-empty">No lessons completed yet. Finish a lesson to save your WPM and accuracy here.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="card site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Huda Computer &amp; Technical Training Center</strong> • 100m East of Laxmipur Debadangi Bazar, Rahimanpur, Thakurgaon.
+      </div>
+      <div class="row-wrap">
+        <span>Contact: <strong>01723157007</strong>, <strong>01721106049</strong></span>
+        <span>•</span>
+        <span>Created by <a href="https://www.instagram.com/nrnishat07/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram @nrnishat07</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Result Card -->
+  <div id="printableResultCard" class="print-only-card">
+    <div class="p-header">
+      <h1>Huda Computer &amp; Technical Training Center</h1>
+      <p>Adiba Edutech &amp; Learning Home • 100m East of Laxmipur Debadangi Bazar, Rahimanpur, Thakurgaon</p>
+      <p>Contact: 01723157007, 01721106049</p>
+      <div id="printPassBadge" class="p-badge">English Typing Assessment</div>
+    </div>
+    <table class="p-meta-table">
+      <tbody><tr>
+        <td><strong>Student Name:</strong> <span id="printStudentName">-</span></td>
+        <td><strong>Roll / Batch:</strong> <span id="printStudentBatch">-</span></td>
+      </tr>
+      <tr>
+        <td><strong>Test / Lesson:</strong> <span id="printLessonName">-</span></td>
+        <td><strong>Date:</strong> <span id="printExamDate">-</span></td>
+      </tr>
+    </tbody></table>
+    <table class="p-score-table">
+      <thead>
+        <tr>
+          <th>Speed (WPM)</th>
+          <th>Accuracy</th>
+          <th>Errors</th>
+          <th>Time</th>
+          <th>Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="printWpm">0</td>
+          <td id="printAcc">0%</td>
+          <td id="printErr">0</td>
+          <td id="printTime">00:00</td>
+          <td id="printSkill">Basic</td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="printReportTableWrap" style="display: none; margin-bottom: 1.5rem;"></div>
+    <p style="font-size: 0.85rem; color: #475569; text-align: center;">
+      Job Exam Standard: Minimum 25+ WPM and 90%+ accuracy (English Touch Typing).
+    </p>
+    <div class="p-sign">
+      <div>Student Signature</div>
+      <div>Instructor / Director Signature</div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast toast-hidden"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_HISTORY = "huda_typing_en_history_v1";
+      const STORAGE_KEY_PREFS = "huda_typing_en_prefs_v1";
+      const STORAGE_KEY_PROGRESS = "huda_typing_en_progress_v1";
+
+      const LEVELS = [
+        {
+          id: "home",
+          label: "Level 1: Home Row",
+          tip: "Tip: Rest your index fingers on F and J, and return after every keystroke.",
+          activeRows: ["home"],
+          lessons: [
+            {
+              id: "home_core",
+              title: "Lesson 1: Core Pattern",
+              badge: "asdfg ;lkjh",
+              lines: [
+                "asdfg ;lkjh asdfg ;lkjh",
+                "asdfg;lkjh asdfg;lkjh asdfg;lkjh",
+                "gfdsa hjkl; gfdsa hjkl;",
+                "a; sl dk fj gh fj dk sl a;"
+              ]
+            },
+            {
+              id: "home_weak",
+              title: "Lesson 2: Weak Fingers",
+              badge: "a s ; l",
+              lines: [
+                "aa;; ssll a;a; slsl",
+                "as;l sal; a;sl l;as",
+                "alsa lasa sasa lala ;a;s",
+                "alas; gala; salsa; saga;"
+              ]
+            },
+            {
+              id: "home_mid",
+              title: "Lesson 3: Center Keys",
+              badge: "f g h j",
+              lines: [
+                "ff jj gg hh fg hj gf jh",
+                "fghj jhgf gfhj hgjf",
+                "fgf jhj fgh jhg gfg hjh",
+                "afg ;jh sdfg lkhj gaga haha"
+              ]
+            },
+            {
+              id: "home_words",
+              title: "Lesson 4: Word Practice",
+              badge: "Home Row Words",
+              lines: [
+                "add all ash lad dad sad had",
+                "gas lag sag jag fad gag hag",
+                "dash hash lash sash glad flag",
+                "lads gals fads jags lags sags",
+                "shall salad half fall glass flash"
+              ]
+            },
+            {
+              id: "home_sent",
+              title: "Lesson 5: Sentences",
+              badge: "Home Row Sentences",
+              lines: [
+                "a lad had a dash;",
+                "all shall ask; a glass salad;",
+                "alas; a gal; a gala salsa;",
+                "aha; gals slash; lads lag; jags sag;"
+              ]
+            }
+          ]
+        },
+        {
+          id: "top",
+          label: "Level 2: Top Row",
+          tip: "Tip: Keep your hands anchored and lift only your fingers up to Q–P.",
+          activeRows: ["home", "top"],
+          lessons: [
+            {
+              id: "top_core",
+              title: "Lesson 1: Core Pattern",
+              badge: "qwert poiuy",
+              lines: [
+                "qwert poiuy qwert poiuy",
+                "qwertpoiuy qwertpoiuy",
+                "trewq yuiop trewq yuiop",
+                "rf uj tg yh ed ik ws ol qa p;"
+              ]
+            },
+            {
+              id: "top_words",
+              title: "Lesson 2: Top + Home Words",
+              badge: "Real Words",
+              lines: [
+                "top pot rot lot got hot jot",
+                "quit work play tree free true",
+                "great power light world right",
+                "write your first good story here",
+                "people follow great study goals"
+              ]
+            },
+            {
+              id: "top_sent",
+              title: "Lesson 3: Short Sentences",
+              badge: "Home + Top",
+              lines: [
+                "try to type with your top row;",
+                "she wrote a short story for us;",
+                "we put our effort to grow faster;",
+                "quiet study helps you learn well;"
+              ]
+            }
+          ]
+        },
+        {
+          id: "bottom",
+          label: "Level 3: Bottom Row",
+          tip: "Tip: Keep your wrists steady as you reach down to V/B and N/M.",
+          activeRows: ["home", "bottom"],
+          lessons: [
+            {
+              id: "bot_core",
+              title: "Lesson 1: Core Pattern",
+              badge: "zxcvb /.,mn",
+              lines: [
+                "zxcvb /.,mn zxcvb /.,mn",
+                "bvcxz nm,./ bvcxz nm,./",
+                "fv jm gb hn dc k, sx l. az ;/"
+              ]
+            },
+            {
+              id: "bot_words",
+              title: "Lesson 2: Bottom + Home Words",
+              badge: "Real Words",
+              lines: [
+                "van man can pan ban tan fan",
+                "box fox mix six fix wax tax",
+                "calm hand land bank back sand",
+                "name come back very next zone",
+                "zoom exam max jazz scan cab"
+              ]
+            },
+            {
+              id: "bot_sent",
+              title: "Lesson 3: Short Sentences",
+              badge: "Home + Bottom",
+              lines: [
+                "a calm man can fix a small van.",
+                "ask max, Sam can scan a fax.",
+                "hands back, calm and blank."
+              ]
+            }
+          ]
+        },
+        {
+          id: "all",
+          label: "Level 4: Full A–Z",
+          tip: "Tip: Type A to Z, reverse Z to A, and pangrams without looking at the keys.",
+          activeRows: ["home", "top", "bottom"],
+          lessons: [
+            {
+              id: "all_alpha",
+              title: "Lesson 1: A–Z & Reverse",
+              badge: "A→Z & Z→A",
+              lines: [
+                "abcdefghijklmnopqrstuvwxyz",
+                "zyxwvutsrqponmlkjihgfedcba",
+                "abc def ghi jkl mno pqr stu vwx yz",
+                "aabbcc ddeeff gghhii jjkkll mmnnoo ppqqrr"
+              ]
+            },
+            {
+              id: "all_pangram",
+              title: "Lesson 2: A–Z Pangrams",
+              badge: "All 26 Letters",
+              lines: [
+                "the quick brown fox jumps over the lazy dog.",
+                "pack my box with five dozen liquor jugs.",
+                "sphinx of black quartz, judge my vow.",
+                "how vexingly quick daft zebras jump."
+              ]
+            },
+            {
+              id: "all_phrases",
+              title: "Lesson 3: Everyday English",
+              badge: "Flow Practice",
+              lines: [
+                "a good boy works hard every day.",
+                "we can learn fast with daily practice.",
+                "keep your eyes on the screen and type calmly.",
+                "accuracy builds confidence and speed follows naturally."
+              ]
+            }
+          ]
+        },
+        {
+          id: "symbols",
+          label: "Level 5: Shift, Numbers & Symbols",
+          tip: "Tip: Always hold Shift with the pinky finger of the opposite hand.",
+          activeRows: ["num", "home", "top", "bottom"],
+          lessons: [
+            {
+              id: "sym_caps",
+              title: "Lesson 1: Capital Letters",
+              badge: "Shift Key",
+              lines: [
+                "Dhaka Thakurgaon Bangladesh Huda Computer",
+                "Microsoft Word Excel PowerPoint Training",
+                "Learn Digital Skills Build Bright Future"
+              ]
+            },
+            {
+              id: "sym_nums",
+              title: "Lesson 2: Numbers & Phone",
+              badge: "1–0",
+              lines: [
+                "12345 67890 1234567890",
+                "01723-157007 01721-106049",
+                "Batch 15, Room 2, Year 2026, Time 09:30"
+              ]
+            },
+            {
+              id: "sym_office",
+              title: "Lesson 3: Email & Office",
+              badge: "@ . , ? ! ( )",
+              lines: [
+                "My name is Rahim. I live in Thakurgaon, Bangladesh.",
+                "Email: student.huda@gmail.com | Mobile: 01723-157007",
+                "Total fee: 1,500 taka (Paid: 100%). Are you ready?"
+              ]
+            }
+          ]
+        },
+        {
+          id: "speed",
+          label: "Level 6: Speed Test",
+          tip: "Tip: Type smoothly and accurately instead of rushing in bursts.",
+          activeRows: ["num", "home", "top", "bottom"],
+          lessons: [
+            {
+              id: "spd_para",
+              title: "Lesson 1: Paragraph Drill",
+              badge: "Untimed",
+              lines: [
+                "Learning computer skills is essential in the modern world. Regular practice builds both speed and confidence. Focus on accuracy first, keep your posture straight, and never rush past a mistake. Within a few weeks, your fingers will find every key automatically."
+              ]
+            },
+            {
+              id: "spd_60",
+              title: "Lesson 2: 1-Minute Test",
+              badge: "60 sec",
+              timed: true,
+              durationSec: 60,
+              lines: [
+                "Digital skills open doors to better education, smarter jobs, and creative opportunities. Start every session on the home row keys asdf and jkl; with relaxed shoulders and steady rhythm. Keep your eyes on the text rather than looking down at the keyboard. Accuracy always comes before raw speed, because fixing mistakes costs more time than typing evenly. With just thirty minutes of daily effort, any beginner can reach forty words per minute."
+              ]
+            },
+            {
+              id: "spd_120",
+              title: "Lesson 3: 2-Minute Challenge",
+              badge: "120 sec",
+              timed: true,
+              durationSec: 120,
+              lines: [
+                "Welcome to Huda Computer and Technical Training Center in Thakurgaon. Today we are practicing English touch typing from basic patterns to professional office speed. Remember to place your left fingers on A, S, D, F and your right fingers on J, K, L, and semicolon. Reach up to the top row for Q, W, E, R, T, Y, U, I, O, and P, and dip down to the bottom row for Z, X, C, V, B, N, and M. Use your opposite pinky for the Shift key when typing capital letters like Dhaka, Microsoft Word, Excel, and PowerPoint. Keep a calm pace, breathe easily, and aim for ninety-five percent accuracy or higher on every single line you complete. Your hard work today builds your digital future tomorrow."
+              ]
+            },
+            {
+              id: "spd_600",
+              title: "Lesson 4: 10-Minute Job Mock Test",
+              badge: "600 sec",
+              timed: true,
+              durationSec: 600,
+              lines: [
+                "English touch typing is a vital skill for government and private office jobs in Bangladesh. A skilled computer operator prepares official letters, reports, spreadsheets, and applications quickly and accurately. Always start your session with your left fingers resting on A, S, D, F and your right fingers on J, K, L, and semicolon. Keep your eyes focused on the screen instead of looking down at the keyboard. Reaching smoothly to the top row for Q, W, E, R, T, Y, U, I, O, and P and dropping cleanly to the bottom row for Z, X, C, V, B, N, and M helps build lasting muscle memory. Use the opposite pinky finger for the Shift key whenever typing capital letters, symbols, or phone numbers such as 01723-157007 and 01721-106049. Accuracy always comes before speed because fixing mistakes wastes valuable exam time. At Huda Computer and Technical Training Center in Thakurgaon, daily practice of thirty minutes prepares every student to achieve strong speed and ninety-five percent accuracy in real practical exams. Stay calm, breathe evenly, maintain good posture, and keep pushing past your previous best score every single day."
+              ]
+            }
+          ]
+        },
+        {
+          id: "custom",
+          label: "Custom Drill",
+          tip: "Tip: Paste tricky words or exam passages to practice them directly.",
+          activeRows: ["num", "home", "top", "bottom"],
+          lessons: [
+            {
+              id: "custom_main",
+              title: "Your Custom Text",
+              badge: "Custom",
+              lines: [
+                "The quick brown fox jumps over the lazy dog."
+              ]
+            }
+          ]
+        }
+      ];
+
+      const KEY_ROWS = [
+        {
+          rowId: "num",
+          keys: [
+            { label: "1", code: "1", shiftLabel: "!", finger: "finger-l-pinky" },
+            { label: "2", code: "2", shiftLabel: "@", finger: "finger-l-ring" },
+            { label: "3", code: "3", shiftLabel: "#", finger: "finger-l-middle" },
+            { label: "4", code: "4", shiftLabel: "$", finger: "finger-l-index" },
+            { label: "5", code: "5", shiftLabel: "%", finger: "finger-l-index" },
+            { label: "6", code: "6", shiftLabel: "^", finger: "finger-r-index" },
+            { label: "7", code: "7", shiftLabel: "&", finger: "finger-r-index" },
+            { label: "8", code: "8", shiftLabel: "*", finger: "finger-r-middle" },
+            { label: "9", code: "9", shiftLabel: "(", finger: "finger-r-ring" },
+            { label: "0", code: "0", shiftLabel: ")", finger: "finger-r-pinky" },
+            { label: "-", code: "-", shiftLabel: "_", finger: "finger-r-pinky" }
+          ]
+        },
+        {
+          rowId: "top",
+          keys: [
+            { label: "Q", code: "q", finger: "finger-l-pinky" },
+            { label: "W", code: "w", finger: "finger-l-ring" },
+            { label: "E", code: "e", finger: "finger-l-middle" },
+            { label: "R", code: "r", finger: "finger-l-index" },
+            { label: "T", code: "t", finger: "finger-l-index" },
+            { label: "Y", code: "y", finger: "finger-r-index" },
+            { label: "U", code: "u", finger: "finger-r-index" },
+            { label: "I", code: "i", finger: "finger-r-middle" },
+            { label: "O", code: "o", finger: "finger-r-ring" },
+            { label: "P", code: "p", finger: "finger-r-pinky" },
+            { label: "\\", code: "\\", shiftLabel: "|", finger: "finger-r-pinky" }
+          ]
+        },
+        {
+          rowId: "home",
+          keys: [
+            { label: "A", code: "a", finger: "finger-l-pinky", home: true },
+            { label: "S", code: "s", finger: "finger-l-ring", home: true },
+            { label: "D", code: "d", finger: "finger-l-middle", home: true },
+            { label: "F", code: "f", finger: "finger-l-index", home: true, bump: true },
+            { label: "G", code: "g", finger: "finger-l-index", home: true },
+            { label: "H", code: "h", finger: "finger-r-index", home: true },
+            { label: "J", code: "j", finger: "finger-r-index", home: true, bump: true },
+            { label: "K", code: "k", finger: "finger-r-middle", home: true },
+            { label: "L", code: "l", finger: "finger-r-ring", home: true },
+            { label: ";", code: ";", shiftLabel: ":", finger: "finger-r-pinky", home: true }
+          ]
+        },
+        {
+          rowId: "bottom",
+          keys: [
+            { label: "Shift", code: "shift_l", finger: "finger-l-pinky", extraClass: "kbd-key-shift" },
+            { label: "Z", code: "z", finger: "finger-l-pinky" },
+            { label: "X", code: "x", finger: "finger-l-ring" },
+            { label: "C", code: "c", finger: "finger-l-middle" },
+            { label: "V", code: "v", finger: "finger-l-index" },
+            { label: "B", code: "b", finger: "finger-l-index" },
+            { label: "N", code: "n", finger: "finger-r-index" },
+            { label: "M", code: "m", finger: "finger-r-index" },
+            { label: ",", code: ",", shiftLabel: "<", finger: "finger-r-middle" },
+            { label: ".", code: ".", shiftLabel: ">", finger: "finger-r-ring" },
+            { label: "/", code: "/", shiftLabel: "?", finger: "finger-r-pinky" },
+            { label: "Shift", code: "shift_r", finger: "finger-r-pinky", extraClass: "kbd-key-shift" }
+          ]
+        },
+        {
+          rowId: "space",
+          keys: [
+            { label: "Spacebar", code: " ", finger: "finger-thumb", extraClass: "kbd-key-space" }
+          ]
+        }
+      ];
+
+      const LEFT_HAND_KEYS = new Set(["1","2","3","4","5","q","w","e","r","t","a","s","d","f","g","z","x","c","v","b","!","@","#","$","%"]);
+      const SHIFT_MAP = {
+        "!": "1", "@": "2", "#": "3", "$": "4", "%": "5",
+        "^": "6", "&": "7", "*": "8", "(": "9", ")": "0",
+        "_": "-", ":": ";", "?": "/", "<": ",", ">": ".",
+        "|": "\\"
+      };
+
+      const FINGER_HINTS = {
+        a: "Left Pinky → A", s: "Left Ring → S", d: "Left Middle → D",
+        f: "Left Index → F", g: "Left Index (reach right) → G",
+        h: "Right Index (reach left) → H", j: "Right Index → J",
+        k: "Right Middle → K", l: "Right Ring → L", ";": "Right Pinky → ;",
+        q: "Left Pinky → Q", w: "Left Ring → W", e: "Left Middle → E",
+        r: "Left Index → R", t: "Left Index → T",
+        y: "Right Index → Y", u: "Right Index → U", i: "Right Middle → I",
+        o: "Right Ring → O", p: "Right Pinky → P", "\\": "Right Pinky → \\",
+        z: "Left Pinky → Z", x: "Left Ring → X", c: "Left Middle → C",
+        v: "Left Index → V", b: "Left Index → B",
+        n: "Right Index → N", m: "Right Index → M",
+        ",": "Right Middle → ,", ".": "Right Ring → .", "/": "Right Pinky → /",
+        "1": "Left Pinky → 1", "2": "Left Ring → 2", "3": "Left Middle → 3",
+        "4": "Left Index → 4", "5": "Left Index → 5",
+        "6": "Right Index → 6", "7": "Right Index → 7", "8": "Right Middle → 8",
+        "9": "Right Ring → 9", "0": "Right Pinky → 0", "-": "Right Pinky → -",
+        " ": "Thumb → Space"
+      };
+
+      const state = {
+        levelIndex: 0,
+        lessonIndex: 0,
+        lineIndex: 0,
+        charIndex: 0,
+        typedStatus: [],
+        started: false,
+        finished: false,
+        startTimeMs: 0,
+        elapsedSec: 0,
+        totalKeystrokes: 0,
+        correctKeystrokes: 0,
+        errorCount: 0,
+        timerId: null,
+        soundOn: true,
+        keyboardOn: true,
+        darkMode: false,
+        history: [],
+        completedLessons: {},
+        confirmResetArm: false,
+        audioCtx: null
+      };
+
+      const els = {
+        levelTabs: document.getElementById("levelTabs"),
+        lessonTabs: document.getElementById("lessonTabs"),
+        lessonMetaBadge: document.getElementById("lessonMetaBadge"),
+        levelTipText: document.getElementById("levelTipText"),
+        studentRankBadge: document.getElementById("studentRankBadge"),
+        courseProgressText: document.getElementById("courseProgressText"),
+        courseProgressBar: document.getElementById("courseProgressBar"),
+        continueCourseBtn: document.getElementById("continueCourseBtn"),
+        toggleRoadmapBtn: document.getElementById("toggleRoadmapBtn"),
+        roadmapPanel: document.getElementById("roadmapPanel"),
+        resetProgressBtn: document.getElementById("resetProgressBtn"),
+        customPanel: document.getElementById("customPanel"),
+        customTextInput: document.getElementById("customTextInput"),
+        applyCustomBtn: document.getElementById("applyCustomBtn"),
+        statWpm: document.getElementById("statWpm"),
+        statAcc: document.getElementById("statAcc"),
+        statErr: document.getElementById("statErr"),
+        statTimerLabel: document.getElementById("statTimerLabel"),
+        statTime: document.getElementById("statTime"),
+        statBestWpm: document.getElementById("statBestWpm"),
+        typingCard: document.getElementById("typingCard"),
+        hiddenTypingInput: document.getElementById("hiddenTypingInput"),
+        currentLessonTitle: document.getElementById("currentLessonTitle"),
+        subLineCounter: document.getElementById("subLineCounter"),
+        prevLineBtn: document.getElementById("prevLineBtn"),
+        nextLineBtn: document.getElementById("nextLineBtn"),
+        restartBtn: document.getElementById("restartBtn"),
+        progressBar: document.getElementById("progressBar"),
+        promptDisplay: document.getElementById("promptDisplay"),
+        fingerHint: document.getElementById("fingerHint"),
+        focusStatus: document.getElementById("focusStatus"),
+        resultBanner: document.getElementById("resultBanner"),
+        skillBadge: document.getElementById("skillBadge"),
+        resultSummaryText: document.getElementById("resultSummaryText"),
+        retryLessonBtn: document.getElementById("retryLessonBtn"),
+        nextLessonBtn: document.getElementById("nextLessonBtn"),
+        keyboardSection: document.getElementById("keyboardSection"),
+        virtualKeyboard: document.getElementById("virtualKeyboard"),
+        toggleSoundBtn: document.getElementById("toggleSoundBtn"),
+        toggleKbdBtn: document.getElementById("toggleKbdBtn"),
+        copyHtmlBtn: document.getElementById("copyHtmlBtn"),
+        toggleThemeBtn: document.getElementById("toggleThemeBtn"),
+        historyContainer: document.getElementById("historyContainer"),
+        clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+        printResultBtn: document.getElementById("printResultBtn"),
+        studentNameInput: document.getElementById("studentNameInput"),
+        studentBatchInput: document.getElementById("studentBatchInput"),
+        topStudentNameInput: document.getElementById("topStudentNameInput"),
+        topStudentBatchInput: document.getElementById("topStudentBatchInput"),
+        saveStudentBtn: document.getElementById("saveStudentBtn"),
+        rosterCountText: document.getElementById("rosterCountText"),
+        studentRosterChips: document.getElementById("studentRosterChips"),
+        printStudentName: document.getElementById("printStudentName"),
+        printStudentBatch: document.getElementById("printStudentBatch"),
+        printLessonName: document.getElementById("printLessonName"),
+        printExamDate: document.getElementById("printExamDate"),
+        printPassBadge: document.getElementById("printPassBadge"),
+        printWpm: document.getElementById("printWpm"),
+        printAcc: document.getElementById("printAcc"),
+        printErr: document.getElementById("printErr"),
+        printTime: document.getElementById("printTime"),
+        printSkill: document.getElementById("printSkill"),
+        printHistoryBtn: document.getElementById("printHistoryBtn"),
+        printReportTableWrap: document.getElementById("printReportTableWrap"),
+        toast: document.getElementById("toast")
+      };
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove("toast-hidden");
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => {
+          els.toast.classList.add("toast-hidden");
+        }, 2000);
+      }
+
+      function playTone(isCorrect) {
+        if (!state.soundOn) return;
+        try {
+          if (!state.audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            state.audioCtx = new Ctx();
+          }
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = isCorrect ? "triangle" : "sawtooth";
+          osc.frequency.value = isCorrect ? 520 : 185;
+          gain.gain.setValueAtTime(isCorrect ? 0.045 : 0.06, state.audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + (isCorrect ? 0.045 : 0.11));
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start();
+          osc.stop(state.audioCtx.currentTime + (isCorrect ? 0.05 : 0.12));
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      function formatTime(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+      }
+
+      function getCurrentLevel() {
+        return LEVELS[state.levelIndex];
+      }
+
+      function getCurrentLesson() {
+        const level = getCurrentLevel();
+        return level.lessons[state.lessonIndex] || level.lessons[0];
+      }
+
+      function getCurrentLine() {
+        return getCurrentLesson().lines[state.lineIndex] || "";
+      }
+
+      function getBestWpm() {
+        if (!state.history.length) return 0;
+        return state.history.reduce((max, item) => (item.wpm > max ? item.wpm : max), 0);
+      }
+
+      function getSkillLevel(wpm) {
+        if (wpm >= 60) return "Pro Typist";
+        if (wpm >= 40) return "Advanced";
+        if (wpm >= 25) return "Intermediate";
+        return "Basic";
+      }
+
+      function loadPrefsAndHistory() {
+        const prefs = safeReadStorage(STORAGE_KEY_PREFS, null);
+        if (prefs) {
+          state.soundOn = prefs.soundOn !== false;
+          state.keyboardOn = prefs.keyboardOn !== false;
+          state.darkMode = Boolean(prefs.darkMode);
+        }
+        const hist = safeReadStorage(STORAGE_KEY_HISTORY, []);
+        state.history = Array.isArray(hist) ? hist : [];
+        const prog = safeReadStorage(STORAGE_KEY_PROGRESS, {});
+        state.completedLessons = (prog && typeof prog === "object" && !Array.isArray(prog)) ? prog : {};
+        applyPrefsUI();
+        els.statBestWpm.textContent = String(getBestWpm());
+        renderCourseProgress();
+        renderHistory();
+      }
+
+      function savePrefs() {
+        safeWriteStorage(STORAGE_KEY_PREFS, {
+          soundOn: state.soundOn,
+          keyboardOn: state.keyboardOn,
+          darkMode: state.darkMode
+        });
+      }
+
+      function applyPrefsUI() {
+        document.body.classList.toggle("dark", state.darkMode);
+        els.toggleSoundBtn.textContent = state.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        els.toggleKbdBtn.textContent = state.keyboardOn ? "⌨️ Keyboard: On" : "⌨️ Keyboard: Off";
+        els.toggleThemeBtn.textContent = state.darkMode ? "☀️ Light" : "🌙 Dark";
+        els.keyboardSection.classList.toggle("hidden", !state.keyboardOn);
+      }
+
+      function getCourseLessonsFlat() {
+        const list = [];
+        LEVELS.forEach((lvl, levelIdx) => {
+          if (lvl.id === "custom") return;
+          lvl.lessons.forEach((lesson, lessonIdx) => {
+            list.push({ id: lesson.id, levelIdx, lessonIdx, title: lesson.title, levelLabel: lvl.label });
+          });
+        });
+        return list;
+      }
+
+      function renderCourseProgress() {
+        const all = getCourseLessonsFlat();
+        const total = all.length;
+        const done = all.filter((l) => Boolean(state.completedLessons[l.id])).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        let rank = "Beginner";
+        if (pct >= 100) rank = "Pro Graduate 🏆";
+        else if (pct >= 75) rank = "Advanced";
+        else if (pct >= 45) rank = "Intermediate";
+        else if (pct >= 15) rank = "Learner";
+
+        els.studentRankBadge.textContent = rank;
+        els.courseProgressBar.style.width = `${pct}%`;
+        els.courseProgressText.textContent = `${done}/${total} lessons completed (${pct}%) — Finish every step from basic patterns to pro speed.`;
+      }
+
+      function renderLevelAndLessonTabs() {
+        els.levelTabs.innerHTML = "";
+        LEVELS.forEach((lvl, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `level-btn${idx === state.levelIndex ? " active" : ""}`;
+          btn.textContent = lvl.label;
+          btn.addEventListener("click", () => {
+            state.levelIndex = idx;
+            state.lessonIndex = 0;
+            state.lineIndex = 0;
+            renderLevelAndLessonTabs();
+            renderKeyboard();
+            resetRound();
+            focusTyping();
+          });
+          els.levelTabs.appendChild(btn);
+        });
+
+        const curLevel = getCurrentLevel();
+        els.lessonTabs.innerHTML = "";
+        curLevel.lessons.forEach((lesson, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tab-btn${idx === state.lessonIndex ? " active" : ""}`;
+          const isDone = Boolean(state.completedLessons[lesson.id]);
+          btn.textContent = isDone ? `✓ ${lesson.title}` : lesson.title;
+          btn.addEventListener("click", () => {
+            state.lessonIndex = idx;
+            state.lineIndex = 0;
+            renderLevelAndLessonTabs();
+            resetRound();
+            focusTyping();
+          });
+          els.lessonTabs.appendChild(btn);
+        });
+
+        const curLesson = getCurrentLesson();
+        els.levelTipText.textContent = curLevel.tip || "";
+        els.customPanel.classList.toggle("hidden", curLevel.id !== "custom");
+        els.lessonMetaBadge.textContent = curLesson.timed
+          ? `${curLesson.badge} • Timed Test`
+          : `${curLesson.badge} • ${curLesson.lines.length} ${curLesson.lines.length === 1 ? "line" : "lines"}`;
+      }
+
+      function renderKeyboard() {
+        const activeRows = new Set(getCurrentLevel().activeRows);
+        els.virtualKeyboard.innerHTML = "";
+        KEY_ROWS.forEach((row) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = "kbd-row";
+          const rowActive = row.rowId === "space" || activeRows.has(row.rowId);
+          row.keys.forEach((k) => {
+            const keyEl = document.createElement("div");
+            keyEl.dataset.key = k.code;
+            const isShiftKey = k.code === "shift_l" || k.code === "shift_r";
+            keyEl.className = [
+              "kbd-key",
+              k.finger,
+              k.extraClass || "",
+              k.bump ? "home-row-marker" : "",
+              rowActive && !isShiftKey ? "" : "key-dim"
+            ].filter(Boolean).join(" ");
+            if (k.shiftLabel) {
+              keyEl.innerHTML = `<span class="kbd-shift-label">${k.shiftLabel}</span><span>${k.label}</span>`;
+            } else {
+              keyEl.textContent = k.label;
+            }
+            rowEl.appendChild(keyEl);
+          });
+          els.virtualKeyboard.appendChild(rowEl);
+        });
+      }
+
+      function highlightTargetKey() {
+        const keys = els.virtualKeyboard.querySelectorAll(".kbd-key");
+        keys.forEach((el) => el.classList.remove("key-target", "key-shift-target"));
+
+        if (state.finished) {
+          els.fingerHint.textContent = "✅ Lesson complete! Move to the next lesson or practice again";
+          return;
+        }
+
+        const line = getCurrentLine();
+        const ch = line[state.charIndex];
+        if (ch === undefined) return;
+
+        const isUpper = /[A-Z]/.test(ch);
+        const mappedBase = SHIFT_MAP[ch];
+        const needsShift = isUpper || Boolean(mappedBase);
+        const baseKey = (mappedBase || ch).toLowerCase();
+
+        const targetEl = els.virtualKeyboard.querySelector(`.kbd-key[data-key="${CSS.escape(baseKey)}"]`);
+        if (targetEl) targetEl.classList.add("key-target");
+
+        let shiftNote = "";
+        if (needsShift) {
+          const isLeftKey = LEFT_HAND_KEYS.has(baseKey);
+          const shiftCode = isLeftKey ? "shift_r" : "shift_l";
+          const shiftEl = els.virtualKeyboard.querySelector(`.kbd-key[data-key="${shiftCode}"]`);
+          if (shiftEl) shiftEl.classList.add("key-shift-target");
+          shiftNote = isLeftKey ? "Right Shift + " : "Left Shift + ";
+        }
+
+        const hint = FINGER_HINTS[baseKey];
+        if (hint) {
+          const label = ch === " " ? "Thumb → Space" : `${shiftNote}${hint}`;
+          els.fingerHint.textContent = `🎯 Next key: ${label}`;
+        } else {
+          els.fingerHint.textContent = `🎯 Next key: ${ch}`;
+        }
+      }
+
+      function flashKey(ch, isOk) {
+        const baseKey = (SHIFT_MAP[ch] || ch || "").toLowerCase();
+        const keyEl = els.virtualKeyboard.querySelector(`.kbd-key[data-key="${CSS.escape(baseKey)}"]`);
+        if (!keyEl) return;
+        const cls = isOk ? "key-hit-ok" : "key-hit-bad";
+        keyEl.classList.add(cls);
+        setTimeout(() => keyEl.classList.remove(cls), 140);
+      }
+
+      function renderPrompt() {
+        const lesson = getCurrentLesson();
+        const line = getCurrentLine();
+        els.currentLessonTitle.textContent = `${getCurrentLevel().label} — ${lesson.title}`;
+        els.subLineCounter.textContent = lesson.timed
+          ? `${lesson.durationSec}-second test`
+          : `Line ${state.lineIndex + 1}/${lesson.lines.length}`;
+
+        els.prevLineBtn.disabled = state.lineIndex <= 0;
+        els.nextLineBtn.disabled = state.lineIndex >= lesson.lines.length - 1;
+        els.prevLineBtn.style.opacity = els.prevLineBtn.disabled ? "0.4" : "1";
+        els.nextLineBtn.style.opacity = els.nextLineBtn.disabled ? "0.4" : "1";
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < line.length; i++) {
+          const span = document.createElement("span");
+          const ch = line[i];
+          span.textContent = ch === " " ? "␣" : ch;
+          if (ch === " ") {
+            span.classList.add("space-glyph");
+          }
+          if (i < state.charIndex) {
+            span.classList.add(state.typedStatus[i] === "wrong" ? "char-wrong" : "char-correct");
+          } else if (i === state.charIndex && !state.finished) {
+            span.classList.add("char-current");
+          }
+          frag.appendChild(span);
+        }
+        els.promptDisplay.innerHTML = "";
+        els.promptDisplay.appendChild(frag);
+
+        const pct = line.length > 0 ? Math.min(100, Math.round((state.charIndex / line.length) * 100)) : 0;
+        els.progressBar.style.width = `${pct}%`;
+
+        highlightTargetKey();
+      }
+
+      function updateStatsUI() {
+        const lesson = getCurrentLesson();
+        const elapsed = state.started ? Math.max(0.5, (Date.now() - state.startTimeMs) / 1000) : 0;
+        const wpm = state.started && elapsed > 0
+          ? Math.round((state.correctKeystrokes / 5) / (elapsed / 60))
+          : 0;
+        const acc = state.totalKeystrokes > 0
+          ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
+          : 100;
+
+        els.statWpm.textContent = Number.isFinite(wpm) ? String(wpm) : "0";
+        els.statAcc.textContent = `${Number.isFinite(acc) ? acc : 100}%`;
+        els.statErr.textContent = String(state.errorCount);
+
+        if (lesson.timed) {
+          els.statTimerLabel.textContent = "Time Left";
+          els.statTime.textContent = formatTime(Math.max(0, lesson.durationSec - Math.floor(state.elapsedSec)));
+        } else {
+          els.statTimerLabel.textContent = "Time";
+          els.statTime.textContent = formatTime(state.elapsedSec);
+        }
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.startTimeMs = Date.now();
+        state.timerId = setInterval(() => {
+          state.elapsedSec = (Date.now() - state.startTimeMs) / 1000;
+          const lesson = getCurrentLesson();
+          if (lesson.timed && state.elapsedSec >= lesson.durationSec) {
+            state.elapsedSec = lesson.durationSec;
+            finishRound();
+          }
+          updateStatsUI();
+        }, 200);
+      }
+
+      function resetRound() {
+        stopTimer();
+        state.charIndex = 0;
+        state.typedStatus = [];
+        state.started = false;
+        state.finished = false;
+        state.elapsedSec = 0;
+        state.totalKeystrokes = 0;
+        state.correctKeystrokes = 0;
+        state.errorCount = 0;
+        els.resultBanner.classList.add("hidden");
+        els.hiddenTypingInput.value = "";
+        renderPrompt();
+        updateStatsUI();
+      }
+
+      function finishRound() {
+        if (state.finished) return;
+        state.finished = true;
+        stopTimer();
+
+        const elapsed = Math.max(1, state.elapsedSec || (Date.now() - state.startTimeMs) / 1000);
+        const wpm = Math.round((state.correctKeystrokes / 5) / (elapsed / 60));
+        const acc = state.totalKeystrokes > 0
+          ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
+          : 100;
+        const lesson = getCurrentLesson();
+        const level = getCurrentLevel();
+
+        els.skillBadge.textContent = getSkillLevel(wpm);
+        els.resultSummaryText.textContent = `Speed: ${wpm} WPM • Accuracy: ${acc}% • Errors: ${state.errorCount} • Time: ${formatTime(elapsed)}`;
+        state.lastResult = {
+          lessonTitle: `${level.label} — ${lesson.title}`,
+          wpm,
+          acc,
+          errors: state.errorCount,
+          timeStr: formatTime(elapsed),
+          skill: getSkillLevel(wpm),
+          passed: wpm >= 25 && acc >= 90
+        };
+        els.resultBanner.classList.remove("hidden");
+
+        const activeStName = (els.topStudentNameInput.value || els.studentNameInput.value || "").trim();
+        state.history.unshift({
+          student: activeStName || "-",
+          lesson: `${level.label.split(":")[0]} • ${lesson.title}`,
+          lineLabel: lesson.timed ? `${lesson.durationSec}s` : `Line ${state.lineIndex + 1}`,
+          wpm,
+          acc,
+          errors: state.errorCount,
+          timeStr: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+        });
+        state.history = state.history.slice(0, 15);
+        safeWriteStorage(STORAGE_KEY_HISTORY, state.history);
+        if (level.id !== "custom") {
+          state.completedLessons[lesson.id] = true;
+          safeWriteStorage(STORAGE_KEY_PROGRESS, state.completedLessons);
+          renderCourseProgress();
+          renderLevelAndLessonTabs();
+        }
+        els.statBestWpm.textContent = String(getBestWpm());
+        renderHistory();
+        renderPrompt();
+        updateStatsUI();
+        showToast(`Done! ${wpm} WPM (${acc}% accuracy)`);
+      }
+
+      function renderHistory() {
+        if (!state.history.length) {
+          els.historyContainer.innerHTML = `<p class="history-empty">No lessons completed yet. Finish a lesson to save your WPM and accuracy here.</p>`;
+          return;
+        }
+        const rows = state.history.map((item) => `
+          <tr>
+            <td class="font-semibold">${item.student && item.student !== "-" ? `${item.student} — ` : ""}${item.lesson} <span class="text-11 font-normal text-muted">(${item.lineLabel})</span></td>
+            <td class="text-center font-bold text-accent">${item.wpm}</td>
+            <td class="text-center font-semibold text-emerald">${item.acc}%</td>
+            <td class="text-center font-semibold text-rose">${item.errors}</td>
+            <td class="text-11 text-muted">${item.timeStr}</td>
+          </tr>
+        `).join("");
+
+        els.historyContainer.innerHTML = `
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Lesson</th>
+                <th class="text-center">WPM</th>
+                <th class="text-center">Accuracy</th>
+                <th class="text-center">Errors</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      function handleCharacterInput(ch) {
+        if (state.finished) return;
+        const line = getCurrentLine();
+        if (!line.length) return;
+
+        if (!state.started) {
+          state.started = true;
+          startTimer();
+        }
+
+        const expected = line[state.charIndex];
+        state.totalKeystrokes++;
+
+        if (ch === expected) {
+          state.typedStatus[state.charIndex] = "correct";
+          state.correctKeystrokes++;
+          state.charIndex++;
+          playTone(true);
+          flashKey(ch, true);
+        } else {
+          state.typedStatus[state.charIndex] = "wrong";
+          state.errorCount++;
+          state.charIndex++;
+          playTone(false);
+          flashKey(ch, false);
+        }
+
+        renderPrompt();
+        updateStatsUI();
+
+        if (state.charIndex >= line.length) {
+          finishRound();
+        }
+      }
+
+      function handleBackspace() {
+        if (state.finished || state.charIndex <= 0) return;
+        state.charIndex--;
+        state.typedStatus.pop();
+        renderPrompt();
+      }
+
+      function focusTyping() {
+        els.hiddenTypingInput.focus({ preventScroll: true });
+        els.focusStatus.textContent = "🟢 Ready to type • Space symbol = ␣";
+      }
+
+      // Events
+      els.typingCard.addEventListener("click", focusTyping);
+
+      els.hiddenTypingInput.addEventListener("blur", () => {
+        els.focusStatus.textContent = "Click the box and start typing • Space symbol = ␣";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (document.activeElement === els.customTextInput || document.activeElement === els.studentNameInput || document.activeElement === els.studentBatchInput || document.activeElement === els.topStudentNameInput || document.activeElement === els.topStudentBatchInput) return;
+
+        if (e.key === "Escape") {
+          e.preventDefault();
+          resetRound();
+          focusTyping();
+          return;
+        }
+
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          handleBackspace();
+          return;
+        }
+
+        if (e.key.length === 1) {
+          e.preventDefault();
+          handleCharacterInput(e.key);
+        }
+      });
+
+      els.hiddenTypingInput.addEventListener("input", () => {
+        const val = els.hiddenTypingInput.value;
+        if (!val) return;
+        for (const ch of val) handleCharacterInput(ch);
+        els.hiddenTypingInput.value = "";
+      });
+
+      els.prevLineBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.lineIndex > 0) {
+          state.lineIndex--;
+          resetRound();
+          focusTyping();
+        }
+      });
+
+      els.nextLineBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const lesson = getCurrentLesson();
+        if (state.lineIndex < lesson.lines.length - 1) {
+          state.lineIndex++;
+          resetRound();
+          focusTyping();
+        }
+      });
+
+      els.restartBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetRound();
+        focusTyping();
+      });
+
+      els.printResultBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const r = state.lastResult || {
+          lessonTitle: `${getCurrentLevel().label} — ${getCurrentLesson().title}`,
+          wpm: 0,
+          acc: 100,
+          errors: 0,
+          timeStr: "00:00",
+          skill: "Basic",
+          passed: false
+        };
+        const name = (els.studentNameInput.value || "").trim() || "Not specified";
+        const batch = (els.studentBatchInput.value || "").trim() || "-";
+        els.printStudentName.textContent = name;
+        els.printStudentBatch.textContent = batch;
+        els.printLessonName.textContent = r.lessonTitle;
+        els.printExamDate.textContent = new Date().toLocaleDateString("en-GB");
+        els.printWpm.textContent = String(r.wpm);
+        els.printAcc.textContent = `${r.acc}%`;
+        els.printErr.textContent = String(r.errors);
+        els.printTime.textContent = r.timeStr;
+        els.printSkill.textContent = r.skill;
+        els.printPassBadge.textContent = r.passed ? "PASSED — Job Exam Standard" : "Needs More Practice";
+        els.printPassBadge.classList.toggle("fail", !r.passed);
+        const metaTbl = document.querySelector("#printableResultCard .p-meta-table");
+        const scoreTbl = document.querySelector("#printableResultCard .p-score-table");
+        if (metaTbl) metaTbl.style.display = "table";
+        if (scoreTbl) scoreTbl.style.display = "table";
+        els.printReportTableWrap.style.display = "none";
+        window.print();
+      });
+
+      els.retryLessonBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetRound();
+        focusTyping();
+      });
+
+      els.nextLessonBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const level = getCurrentLevel();
+        const lesson = getCurrentLesson();
+        if (!lesson.timed && state.lineIndex < lesson.lines.length - 1) {
+          state.lineIndex++;
+        } else if (state.lessonIndex < level.lessons.length - 1) {
+          state.lessonIndex++;
+          state.lineIndex = 0;
+        } else if (state.levelIndex < LEVELS.length - 1) {
+          state.levelIndex++;
+          state.lessonIndex = 0;
+          state.lineIndex = 0;
+          renderKeyboard();
+        } else {
+          state.levelIndex = 0;
+          state.lessonIndex = 0;
+          state.lineIndex = 0;
+          renderKeyboard();
+        }
+        renderLevelAndLessonTabs();
+        resetRound();
+        focusTyping();
+      });
+
+      els.applyCustomBtn.addEventListener("click", () => {
+        const raw = els.customTextInput.value.trim().replace(/\s+/g, " ");
+        if (!raw) {
+          showToast("Please enter some English text first");
+          return;
+        }
+        const customLvl = LEVELS.find((l) => l.id === "custom");
+        customLvl.lessons[0].lines = [raw];
+        state.lineIndex = 0;
+        resetRound();
+        showToast("Custom drill loaded!");
+        focusTyping();
+      });
+
+      els.toggleSoundBtn.addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        savePrefs();
+        applyPrefsUI();
+      });
+
+      els.toggleKbdBtn.addEventListener("click", () => {
+        state.keyboardOn = !state.keyboardOn;
+        savePrefs();
+        applyPrefsUI();
+      });
+
+      els.copyHtmlBtn.addEventListener("click", () => {
+        const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const done = () => showToast("Full HTML copied! Paste into Notepad or GitHub.");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(htmlSource).then(done).catch(() => fallbackCopy(htmlSource, done));
+        } else {
+          fallbackCopy(htmlSource, done);
+        }
+      });
+
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          onDone();
+        } catch (err) {
+          showToast("Copy failed — please download the file from Canvas");
+        }
+        document.body.removeChild(ta);
+      }
+
+      els.toggleThemeBtn.addEventListener("click", () => {
+        state.darkMode = !state.darkMode;
+        savePrefs();
+        applyPrefsUI();
+      });
+
+      els.continueCourseBtn.addEventListener("click", () => {
+        const all = getCourseLessonsFlat();
+        const nextItem = all.find((l) => !state.completedLessons[l.id]) || all[0];
+        if (!nextItem) return;
+        state.levelIndex = nextItem.levelIdx;
+        state.lessonIndex = nextItem.lessonIdx;
+        state.lineIndex = 0;
+        renderLevelAndLessonTabs();
+        renderKeyboard();
+        resetRound();
+        focusTyping();
+        showToast(`Started: ${nextItem.title}`);
+      });
+
+      els.toggleRoadmapBtn.addEventListener("click", () => {
+        els.roadmapPanel.classList.toggle("hidden");
+      });
+
+      els.resetProgressBtn.addEventListener("click", () => {
+        if (!state.confirmResetArm) {
+          state.confirmResetArm = true;
+          els.resetProgressBtn.textContent = "Confirm?";
+          clearTimeout(state._resetArmTid);
+          state._resetArmTid = setTimeout(() => {
+            state.confirmResetArm = false;
+            els.resetProgressBtn.textContent = "Reset";
+          }, 3000);
+          return;
+        }
+        state.confirmResetArm = false;
+        els.resetProgressBtn.textContent = "Reset";
+        state.completedLessons = {};
+        safeWriteStorage(STORAGE_KEY_PROGRESS, {});
+        renderCourseProgress();
+        renderLevelAndLessonTabs();
+        showToast("Course progress reset");
+      });
+
+      els.printHistoryBtn.addEventListener("click", () => {
+        if (!state.history.length) {
+          showToast("No practice results available to print yet");
+          return;
+        }
+        const metaTbl = document.querySelector("#printableResultCard .p-meta-table");
+        const scoreTbl = document.querySelector("#printableResultCard .p-score-table");
+        if (metaTbl) metaTbl.style.display = "none";
+        if (scoreTbl) scoreTbl.style.display = "none";
+
+        els.printPassBadge.textContent = `English Typing Practice — Full Results Sheet (${state.history.length} Records)`;
+        els.printPassBadge.classList.remove("fail");
+
+        const rowsHtml = state.history.map((item, idx) => `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td style="text-align:left;">${item.student && item.student !== "-" ? item.student : "Not specified"}</td>
+            <td style="text-align:left;">${item.lesson} (${item.lineLabel})</td>
+            <td style="text-align:center;">${item.wpm}</td>
+            <td style="text-align:center;">${item.acc}%</td>
+            <td style="text-align:center;">${item.errors}</td>
+            <td style="text-align:center;">${item.timeStr}</td>
+          </tr>
+        `).join("");
+
+        els.printReportTableWrap.innerHTML = `
+          <table class="p-score-table" style="font-size:0.85rem;">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th style="text-align:left;">Student Name</th>
+                <th style="text-align:left;">Lesson</th>
+                <th>WPM</th>
+                <th>Accuracy</th>
+                <th>Errors</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+        els.printReportTableWrap.style.display = "block";
+        window.print();
+      });
+
+      els.clearHistoryBtn.addEventListener("click", () => {
+        state.history = [];
+        safeWriteStorage(STORAGE_KEY_HISTORY, []);
+        els.statBestWpm.textContent = "0";
+        renderHistory();
+        showToast("History cleared");
+      });
+
+      const STORAGE_KEY_STUDENT = "huda_typing_en_student_v1";
+      function loadStudentInfo() {
+        const info = safeReadStorage(STORAGE_KEY_STUDENT, { name: "", batch: "" });
+        if (info.name) {
+          els.topStudentNameInput.value = info.name;
+          els.studentNameInput.value = info.name;
+        }
+        if (info.batch) {
+          els.topStudentBatchInput.value = info.batch;
+          els.studentBatchInput.value = info.batch;
+        }
+      }
+      function syncStudentInfo(fromTop) {
+        const name = fromTop ? els.topStudentNameInput.value : els.studentNameInput.value;
+        const batch = fromTop ? els.topStudentBatchInput.value : els.studentBatchInput.value;
+        els.topStudentNameInput.value = name;
+        els.studentNameInput.value = name;
+        els.topStudentBatchInput.value = batch;
+        els.studentBatchInput.value = batch;
+        safeWriteStorage(STORAGE_KEY_STUDENT, { name: name.trim(), batch: batch.trim() });
+      }
+      els.topStudentNameInput.addEventListener("input", () => syncStudentInfo(true));
+      els.topStudentBatchInput.addEventListener("input", () => syncStudentInfo(true));
+      els.studentNameInput.addEventListener("input", () => syncStudentInfo(false));
+      els.studentBatchInput.addEventListener("input", () => syncStudentInfo(false));
+
+      loadPrefsAndHistory();
+      loadStudentInfo();
+
+      const MAX_STUDENTS = 10;
+      const STORAGE_KEY_ROSTER = "huda_typing_en_roster_v1";
+      let savedStudents = safeReadStorage(STORAGE_KEY_ROSTER, []);
+      if (!Array.isArray(savedStudents)) savedStudents = [];
+
+      function renderStudentRoster() {
+        const curName = (els.topStudentNameInput.value || "").trim();
+        els.rosterCountText.textContent = `${savedStudents.length}/${MAX_STUDENTS}`;
+        els.studentRosterChips.innerHTML = "";
+        if (!savedStudents.length) {
+          const empty = document.createElement("span");
+          empty.className = "text-11 text-muted";
+          empty.textContent = "No students saved yet. Type a name & batch and click '+ Save Student'.";
+          els.studentRosterChips.appendChild(empty);
+          return;
+        }
+        savedStudents.forEach((st, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "student-chip" + (st.name === curName ? " active" : "");
+          const label = document.createElement("span");
+          label.textContent = st.batch ? `${st.name} (${st.batch})` : st.name;
+          chip.appendChild(label);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "student-chip-del";
+          del.title = "Remove";
+          del.textContent = "×";
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            savedStudents.splice(idx, 1);
+            safeWriteStorage(STORAGE_KEY_ROSTER, savedStudents);
+            renderStudentRoster();
+            showToast("Student removed from roster");
+          });
+          chip.appendChild(del);
+
+          chip.addEventListener("click", () => {
+            els.topStudentNameInput.value = st.name;
+            els.topStudentBatchInput.value = st.batch || "";
+            syncStudentInfo(true);
+            renderStudentRoster();
+            showToast(`Selected: ${st.name}`);
+          });
+          els.studentRosterChips.appendChild(chip);
+        });
+      }
+
+      els.saveStudentBtn.addEventListener("click", () => {
+        const name = (els.topStudentNameInput.value || "").trim();
+        const batch = (els.topStudentBatchInput.value || "").trim();
+        if (!name) {
+          showToast("Please enter a student name first");
+          return;
+        }
+        const existingIdx = savedStudents.findIndex((st) => st.name.toLowerCase() === name.toLowerCase());
+        if (existingIdx !== -1) {
+          savedStudents[existingIdx].batch = batch;
+          showToast(`Updated: ${name}`);
+        } else {
+          if (savedStudents.length >= MAX_STUDENTS) {
+            showToast("Maximum 10 students saved — remove one to add another");
+            return;
+          }
+          savedStudents.push({ name, batch });
+          showToast(`Saved: ${name} (${savedStudents.length}/${MAX_STUDENTS})`);
+        }
+        safeWriteStorage(STORAGE_KEY_ROSTER, savedStudents);
+        syncStudentInfo(true);
+        renderStudentRoster();
+      });
+
+      renderStudentRoster();
+      renderLevelAndLessonTabs();
+      renderKeyboard();
+      resetRound();
+    })();
+  </script>
+
+</body></html>
